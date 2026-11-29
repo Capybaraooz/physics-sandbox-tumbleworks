@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <h1>Tumbleworks</h1>
+  <p id="tagline">Build it. Launch it. Watch it tumble.</p>
+  <div id="scoreboard">
+    <span>Stars toppled <strong id="stars">0</strong></span>
+    <span>Parts <strong id="parts">0</strong></span>
+    <span id="clock">0.0s</span>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="world" width="1120" height="640"></canvas>
+  <aside id="panel">
+    <h2>Spawn toolbar</h2>
+    <div class="tools" id="tools">
+      <button data-tool="ball" class="tool active">Ball</button>
+      <button data-tool="box" class="tool">Crate</button>
+      <button data-tool="plank" class="tool">Plank</button>
+      <button data-tool="wheel" class="tool">Wheel</button>
+      <button data-tool="spring" class="tool">Spring link</button>
+      <button data-tool="grab" class="tool">Grab</button>
+      <button data-tool="erase" class="tool">Erase</button>
+    </div>
+    <h2>World</h2>
+    <label>Gravity <input id="gravity" type="range" min="-600" max="1400" value="900"></label>
+    <label>Wind <input id="wind" type="range" min="-500" max="500" value="0"></label>
+    <label>Bounciness <input id="bounce" type="range" min="0" max="95" value="45"></label>
+    <div class="row">
+      <button id="pause">Pause</button>
+      <button id="slow">Slow motion</button>
+      <button id="shake">Shake</button>
+      <button id="clear">Clear parts</button>
+    </div>
+    <h2>Presets</h2>
+    <div class="row">
+      <button data-preset="tower">Tower</button>
+      <button data-preset="bridge">Bridge</button>
+      <button data-preset="cart">Cart run</button>
+      <button data-preset="domino">Dominoes</button>
+    </div>
+    <p id="hint">Click the sky to drop the selected part. Drag with Grab to throw things. Link two parts with Spring link, then knock the gold stars off their perches.</p>
+  </aside>
+</main>
+
+<footer id="foot">
+  <span>Keys: 1–7 tools · Space pause · S slow motion · C clear</span>
+  <span id="status">Ready</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

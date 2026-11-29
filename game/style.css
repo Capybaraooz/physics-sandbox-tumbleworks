@@ -1,0 +1,122 @@
+:root {
+  --ink: #1d2733;
+  --paper: #f4efe4;
+  --panel: #fffaf0;
+  --accent: #d96f32;
+  --accent-dark: #a44e1d;
+  --sky: #bfe3f2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 10px 18px 4px;
+}
+
+#topbar h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: var(--accent-dark);
+}
+
+#tagline { margin: 0; font-style: italic; color: #5c6a76; }
+
+#scoreboard {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+}
+
+#scoreboard strong { color: var(--accent-dark); }
+
+#stage {
+  display: flex;
+  gap: 14px;
+  padding: 10px 18px;
+  align-items: flex-start;
+}
+
+#world {
+  background: linear-gradient(#a8d8f0 0%, #d9f0fb 62%, #e9e2c8 62.2%, #d8cfae 100%);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 rgba(29, 39, 51, 0.25);
+  cursor: crosshair;
+  width: min(1120px, calc(100vw - 330px));
+  height: auto;
+}
+
+#panel {
+  width: 248px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+#panel h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 10px 0 6px;
+  color: var(--accent-dark);
+}
+
+#panel h2:first-child { margin-top: 0; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+
+button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+button:hover { background: #ffe9d2; }
+
+button.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent-dark);
+}
+
+#panel label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin: 6px 0;
+  gap: 8px;
+}
+
+#panel input[type="range"] { width: 120px; }
+
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+#hint { font-size: 12.5px; line-height: 1.45; color: #4c5a66; }
+
+#foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 18px 14px;
+  font-size: 13px;
+  color: #5c6a76;
+}
+
+#status { font-weight: bold; color: var(--accent-dark); }
