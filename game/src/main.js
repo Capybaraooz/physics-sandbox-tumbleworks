@@ -1,5 +1,6 @@
 // main.js — wires the world, controls and scoreboard together and runs the
-// fixed-step loop. A star counts as toppled once it falls below its perch.
+// fixed-step loop. A star counts as toppled once it falls below its perch;
+// the blast tool routes through ui.blast so demolition shows dust and status.
 
 import { shakeWorld, stepWorld, WORLD } from './physics.js';
 import { burst, drawScene, stepParticles } from './render.js';
@@ -31,6 +32,12 @@ const el = {
 
 const ui = {
   setStatus(text) { el.status.textContent = text; },
+  blast(x, y) {
+    burst(particles, x, y, 9);
+    burst(particles, x - 14, y + 6, 6);
+    burst(particles, x + 14, y + 6, 6);
+    ui.setStatus('Boom — parts scattered');
+  },
   refreshCounts() {
     el.parts.textContent = String(world.bodies.length);
   },

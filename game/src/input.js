@@ -1,9 +1,9 @@
 // input.js — mouse and keyboard: spawn parts, grab and throw, spring links,
-// erase, and the toolbar wiring.
+// a blast tool for controlled demolition, erase, and the toolbar wiring.
 
-import { makeBall, makeBox, makePlank, makeSpring, makeWheel } from './physics.js';
+import { explode, makeBall, makeBox, makePlank, makeSpring, makeWheel } from './physics.js';
 
-export const TOOLS = ['ball', 'box', 'plank', 'wheel', 'spring', 'grab', 'erase'];
+export const TOOLS = ['ball', 'box', 'plank', 'wheel', 'spring', 'grab', 'bomb', 'erase'];
 
 export function attachInput(canvas, world, state, ui) {
   const mouse = { x: 0, y: 0, down: false, linkFrom: null, held: null };
@@ -20,7 +20,14 @@ export function attachInput(canvas, world, state, ui) {
   function bodyAt(x, y) {
     for (let i = world.bodies.length - 1; i >= 0; i--) {
       const b = world.bodies[i];
-      if (Math.abs(x - b.x) <= b.w / 2 + 4 && Math.abs(y - b.y) <= b.h / 2 + 4) return b;
+      // Test in the body's own rotated frame so tilted planks stay clickable.
+      const dx = x - b.x;
+      const dy = y - b.y;
+      const c = Math.cos(-b.angle);
+      const s = Math.sin(-b.angle);
+      const lx = dx * c - dy * s;
+      const ly = dx * s + dy * c;
+      if (Math.abs(lx) <= b.w / 2 + 4 && Math.abs(ly) <= b.h / 2 + 4) return b;
     }
     return null;
   }
@@ -57,6 +64,9 @@ export function attachInput(canvas, world, state, ui) {
         mouse.linkFrom = null;
         ui.setStatus('Spring linked');
       }
+    } else if (tool === 'bomb') {
+      explode(world, p.x, p.y);
+      ui.blast(p.x, p.y);
     } else if (tool === 'erase') {
       const b = bodyAt(p.x, p.y);
       if (b) removeBody(world, b);
